@@ -1,3 +1,7 @@
+# 0.1.0
+
+* Added a toggle keybind
+
 # 0.0.5
 
 * Fixed offhand items being ignored

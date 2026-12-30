@@ -15,8 +15,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 public class Common {
-    private static long lastInteractTime;
     public static final String MOD_ID = "selectivebounds";
+
+    private static long lastInteractTime;
+    private static boolean enabled = true;
 
     public static void init() {
         //noinspection ResultOfMethodCallIgnored
@@ -31,7 +33,17 @@ public class Common {
         return lastInteractTime;
     }
 
+    public static void toggleEnabled() {
+        enabled = !enabled;
+    }
+
+    public static boolean isEnabled() {
+        return enabled;
+    }
+
     public static boolean shouldBlockOutline(Entity entity, BlockPos blockPos, BlockState blockState, Player player, HitResult hitResult) {
+        if (!enabled) return false;
+
         Config c = Config.getInstance();
 
         Item tool = player.getMainHandItem().getItem();
@@ -59,7 +71,9 @@ public class Common {
         if (c.considerCanBePlaced && hitResult instanceof BlockHitResult blockHit && blockHit.getBlockPos().equals(blockPos)) {
             for (InteractionHand hand : InteractionHand.values()) {
                 ItemStack stack = player.getItemInHand(hand);
-                if (!(stack.getItem() instanceof BlockItem blockItem) || !blockItem.getBlock().isEnabled(player.level().enabledFeatures())) continue;
+                if (!(stack.getItem() instanceof BlockItem blockItem) || !blockItem.getBlock().isEnabled(player.level().enabledFeatures())) {
+                    continue;
+                }
 
                 BlockPlaceContext context = new BlockPlaceContext(player, hand, stack, blockHit);
                 if (!context.canPlace()) continue;
