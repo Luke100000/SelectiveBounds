@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
-import org.lwjgl.glfw.GLFW;
 
 public class KeyBindings {
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
@@ -15,8 +14,8 @@ public class KeyBindings {
 
     public static final KeyMapping TOGGLE = new KeyMapping(
             "key.selectivebounds.toggle",
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_UNKNOWN,
+            InputConstants.Type.KEYBOARD,
+            InputConstants.UNKNOWN.getValue(),
             CATEGORY
     );
 
