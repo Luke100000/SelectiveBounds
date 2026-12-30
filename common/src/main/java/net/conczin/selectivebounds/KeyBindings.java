@@ -25,9 +25,9 @@ public class KeyBindings {
             Common.toggleEnabled();
             Player player = Minecraft.getInstance().player;
             if (player != null) {
-                player.displayClientMessage(Component.translatable(
+                player.sendOverlayMessage(Component.translatable(
                         Common.isEnabled() ? "message.selectivebounds.enabled" : "message.selectivebounds.disabled"
-                ), true);
+                ));
             }
         }
     }
