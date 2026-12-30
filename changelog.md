@@ -1,3 +1,8 @@
+# 0.1.0
+
+* Added a toggle keybind
+* Shift no longer hides overrides unless hardened
+
 # 0.0.5
 
 * Fixed offhand items being ignored
