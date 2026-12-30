@@ -24,7 +24,8 @@ public class TagManager {
     public enum FilteredType {
         BLACKLIST,
         WHITELIST,
-        IGNORE
+        IGNORE,
+        NEVER
     }
 
     public TagManager(Config config) {
@@ -80,7 +81,11 @@ public class TagManager {
         for (Config.OutlineOverride override : config.overrides) {
             if (override.item.equals("all") || override.item.equals(itemKey.toString()) || getItemsFromTag(override.item).contains(item)) {
                 if (override.block.equals("all") || override.block.equals(blockKey.toString()) || getBlocksFromTag(override.block).contains(block)) {
-                    type = override.show ? FilteredType.WHITELIST : FilteredType.BLACKLIST;
+                    if (override.show) {
+                        type = FilteredType.WHITELIST;
+                    } else {
+                        type = override.hard ? FilteredType.NEVER : FilteredType.BLACKLIST;
+                    }
                     break;
                 }
             }

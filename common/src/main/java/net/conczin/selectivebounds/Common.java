@@ -54,10 +54,10 @@ public class Common {
             filteredType = c.tagManager.get(player.getOffhandItem().getItem(), blockState.getBlock());
         }
 
-        if (filteredType == TagManager.FilteredType.BLACKLIST) {
-            return true;
-        } else if (filteredType == TagManager.FilteredType.WHITELIST) {
+        if (filteredType == TagManager.FilteredType.WHITELIST) {
             return false;
+        } else if (filteredType == TagManager.FilteredType.NEVER) {
+            return true;
         }
 
         // Sneaking
@@ -83,6 +83,10 @@ public class Common {
                     return false;
                 }
             }
+        }
+
+        if (filteredType == TagManager.FilteredType.BLACKLIST) {
+            return true;
         }
 
         // The current tool cannot break the block
