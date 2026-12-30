@@ -1,5 +1,5 @@
 {
-  "key.categories.selectivebounds": "SelectiveBounds",
+  "key.category.selectivebounds.main": "SelectiveBounds",
   "key.selectivebounds.toggle": "Toggle outlines",
   "message.selectivebounds.enabled": "SelectiveBounds enabled",
   "message.selectivebounds.disabled": "SelectiveBounds disabled"
