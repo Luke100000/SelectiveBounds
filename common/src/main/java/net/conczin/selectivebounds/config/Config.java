@@ -52,15 +52,17 @@ public final class Config extends JsonConfig {
     }
 
     public static class OutlineOverride {
-        public OutlineOverride(String item, String block, boolean show) {
+        public OutlineOverride(String item, String block, boolean show, boolean hard) {
             this.item = item;
             this.block = block;
             this.show = show;
+            this.hard = hard;
         }
 
         public String item;
         public String block;
         public boolean show;
+        public boolean hard;
     }
 
     @SuppressWarnings("unused")
@@ -87,8 +89,8 @@ public final class Config extends JsonConfig {
     public List<OutlineOverride> overrides = new ArrayList<>();
 
     {
-        overrides.add(new OutlineOverride("minecraft:stick", "#minecraft:candles", true));
-        overrides.add(new OutlineOverride("all", "minecraft:nether_portal", false));
+        overrides.add(new OutlineOverride("minecraft:stick", "#minecraft:candles", true, false));
+        overrides.add(new OutlineOverride("all", "minecraft:nether_portal", false, true));
     }
 
     transient public TagManager tagManager = new TagManager(this);
